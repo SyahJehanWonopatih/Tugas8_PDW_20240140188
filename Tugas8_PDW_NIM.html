@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FORMA — Modern Furniture</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Cormorant Garamond"', 'serif'],
+            body: ['"DM Sans"', 'sans-serif'],
+          },
+          colors: {
+            ink: '#0a0a0a',
+            paper: '#f7f6f3',
+            mist: '#e8e6e0',
+            mid: '#9a9690',
+          },
+          animation: {
+            'fade-up': 'fadeUp 0.8s ease forwards',
+            'fade-in': 'fadeIn 1s ease forwards',
+          },
+          keyframes: {
+            fadeUp: {
+              '0%': { opacity: '0', transform: 'translateY(30px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+            fadeIn: {
+              '0%': { opacity: '0' },
+              '100%': { opacity: '1' },
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: 'DM Sans', sans-serif; background: #f7f6f3; color: #0a0a0a; overflow-x: hidden; }
+    h1, h2, h3, h4 { font-family: 'Cormorant Garamond', serif; }
+
+    /* Navbar */
+    .nav-link { position: relative; }
+    .nav-link::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 0; height: 1px; background: #0a0a0a; transition: width 0.3s ease; }
+    .nav-link:hover::after { width: 100%; }
+
+    /* Hero */
+    .hero-bg {
+      background: #0a0a0a;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url('https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=1600&q=80') center/cover no-repeat;
+      opacity: 0.35;
+    }
+    .hero-grain {
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      opacity: 0.5;
+    }
+
+    /* Scroll reveal */
+    .reveal { opacity: 0; transform: translateY(32px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.15s; }
+    .reveal-delay-2 { transition-delay: 0.3s; }
+    .reveal-delay-3 { transition-delay: 0.45s; }
+
+    /* Product card */
+    .product-card { position: relative; overflow: hidden; background: #fff; }
+    .product-card img { transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+    .product-card:hover img { transform: scale(1.04); }
+    .product-overlay { position: absolute; inset: 0; background: rgba(10,10,10,0); display: flex; align-items: center; justify-content: center; transition: background 0.4s ease; }
+    .product-card:hover .product-overlay { background: rgba(10,10,10,0.5); }
+    .product-overlay-btn { opacity: 0; transform: translateY(12px); transition: opacity 0.3s ease, transform 0.3s ease; }
+    .product-card:hover .product-overlay-btn { opacity: 1; transform: translateY(0); }
+
+    /* Testimonial */
+    .testi-card { border-left: 2px solid #0a0a0a; }
+
+    /* Marquee */
+    .marquee-track { display: flex; gap: 3rem; animation: marquee 18s linear infinite; white-space: nowrap; }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* Button hover */
+    .btn-ink { background: #0a0a0a; color: #f7f6f3; border: 1px solid #0a0a0a; transition: background 0.3s, color 0.3s; }
+    .btn-ink:hover { background: transparent; color: #0a0a0a; }
+    .btn-ghost { background: transparent; color: #0a0a0a; border: 1px solid #0a0a0a; transition: background 0.3s, color 0.3s; }
+    .btn-ghost:hover { background: #0a0a0a; color: #f7f6f3; }
+    .btn-white { background: #f7f6f3; color: #0a0a0a; border: 1px solid #f7f6f3; transition: background 0.3s, color 0.3s; }
+    .btn-white:hover { background: transparent; color: #f7f6f3; }
+  </style>
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════════ NAVBAR ══ -->
+  <nav id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-300" style="background: rgba(247,246,243,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid #e8e6e0;">
+    <div class="max-w-7xl mx-auto px-6 md:px-10 flex items-center justify-between h-16">
+      <!-- Logo -->
+      <a href="#" class="font-display text-2xl font-light tracking-[0.15em] text-ink">FORMA</a>
+
+      <!-- Desktop Nav -->
+      <ul class="hidden md:flex items-center gap-8 text-sm font-body font-light tracking-wide">
+        <li><a href="#hero" class="nav-link text-ink">Home</a></li>
+        <li><a href="#products" class="nav-link text-ink">Produk</a></li>
+        <li><a href="#about" class="nav-link text-ink">Tentang</a></li>
+        <li><a href="#testi" class="nav-link text-ink">Ulasan</a></li>
+        <li><a href="#contact" class="nav-link text-ink">Kontak</a></li>
+      </ul>
+
+      <!-- CTA -->
+      <a href="#products" class="hidden md:inline-block btn-ink px-5 py-2 text-xs tracking-widest font-medium font-body">SHOP NOW</a>
+
+      <!-- Hamburger -->
+      <button id="menuBtn" class="md:hidden flex flex-col gap-1.5 p-2" aria-label="Menu">
+        <span class="block w-6 h-px bg-ink transition-all" id="bar1"></span>
+        <span class="block w-6 h-px bg-ink transition-all" id="bar2"></span>
+        <span class="block w-4 h-px bg-ink transition-all" id="bar3"></span>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="md:hidden hidden px-6 pb-6 pt-2 flex flex-col gap-4 text-sm font-body">
+      <a href="#hero" class="py-2 border-b border-mist text-ink" onclick="closeMobile()">Home</a>
+      <a href="#products" class="py-2 border-b border-mist text-ink" onclick="closeMobile()">Produk</a>
+      <a href="#about" class="py-2 border-b border-mist text-ink" onclick="closeMobile()">Tentang</a>
+      <a href="#testi" class="py-2 border-b border-mist text-ink" onclick="closeMobile()">Ulasan</a>
+      <a href="#contact" class="py-2 text-ink" onclick="closeMobile()">Kontak</a>
+      <a href="#products" class="btn-ink mt-2 px-5 py-3 text-xs tracking-widest text-center font-medium" onclick="closeMobile()">SHOP NOW</a>
+    </div>
+  </nav>
+
+  <!-- ══════════════════════════════════════════ HERO ══════ -->
+  <section id="hero" class="hero-bg min-h-screen flex items-center justify-center text-white relative">
+    <div class="hero-grain"></div>
+    <div class="relative z-10 text-center px-6 max-w-4xl mx-auto">
+      <p class="font-body text-xs tracking-[0.4em] uppercase text-white/60 mb-8 animate-fade-in">Modern Furniture Studio</p>
+      <h1 class="font-display text-6xl md:text-8xl lg:text-9xl font-light leading-none mb-6 animate-fade-in" style="animation-delay:0.2s">
+        Ruang yang<br/><em>Bicara</em>
+      </h1>
+      <p class="font-body text-base md:text-lg font-light text-white/70 max-w-xl mx-auto mb-10 animate-fade-in" style="animation-delay:0.4s">
+        Furnitur minimalis dirancang untuk kehidupan modern — sederhana, fungsional, dan tak lekang oleh waktu.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center animate-fade-in" style="animation-delay:0.6s">
+        <a href="#products" class="btn-white px-8 py-3.5 text-xs tracking-widest font-medium font-body">LIHAT KOLEKSI</a>
+        <a href="#about" class="btn-ghost border-white/50 text-white px-8 py-3.5 text-xs tracking-widest font-medium font-body hover:bg-white hover:text-ink">TENTANG KAMI</a>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-fade-in" style="animation-delay:1s">
+      <span class="font-body text-[10px] tracking-[0.3em] text-white/40 uppercase">Scroll</span>
+      <div class="w-px h-12 bg-white/20 relative overflow-hidden">
+        <div class="w-full h-1/2 bg-white/60 animate-bounce absolute top-0"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════ MARQUEE ══ -->
+  <div class="bg-ink py-4 overflow-hidden">
+    <div class="marquee-track font-display italic text-2xl text-paper/30 font-light">
+      <span>Timeless Design</span><span>·</span>
+      <span>Minimal Form</span><span>·</span>
+      <span>Crafted Quality</span><span>·</span>
+      <span>Living Spaces</span><span>·</span>
+      <span>Timeless Design</span><span>·</span>
+      <span>Minimal Form</span><span>·</span>
+      <span>Crafted Quality</span><span>·</span>
+      <span>Living Spaces</span><span>·</span>
+      <span>Timeless Design</span><span>·</span>
+      <span>Minimal Form</span><span>·</span>
+      <span>Crafted Quality</span><span>·</span>
+      <span>Living Spaces</span><span>·</span>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════ PRODUCTS ══ -->
+  <section id="products" class="py-24 px-6 md:px-10 max-w-7xl mx-auto">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-14 reveal">
+      <div>
+        <p class="font-body text-xs tracking-[0.35em] uppercase text-mid mb-3">Koleksi Terkurasi</p>
+        <h2 class="font-display text-5xl md:text-6xl font-light leading-tight">Produk<br/><em>Unggulan</em></h2>
+      </div>
+      <a href="#" class="btn-ghost px-6 py-3 text-xs tracking-widest font-medium font-body self-start md:self-auto whitespace-nowrap">LIHAT SEMUA →</a>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+      <!-- Card 1 -->
+      <div class="product-card reveal reveal-delay-1 group cursor-pointer">
+        <div class="relative aspect-[4/5] overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=700&q=80" alt="Nordic Chair" class="w-full h-full object-cover" />
+          <div class="product-overlay">
+            <button class="product-overlay-btn btn-white px-6 py-2.5 text-xs tracking-widest font-medium font-body">QUICK VIEW</button>
+          </div>
+          <span class="absolute top-4 left-4 bg-ink text-paper font-body text-[10px] tracking-widest px-3 py-1">NEW</span>
+        </div>
+        <div class="p-5">
+          <p class="font-body text-[10px] tracking-[0.3em] uppercase text-mid mb-1">Kursi</p>
+          <h3 class="font-display text-2xl font-light mb-3">Nordic Lounge Chair</h3>
+          <div class="flex justify-between items-center">
+            <span class="font-body font-medium text-ink">Rp 3.200.000</span>
+            <button class="w-8 h-8 rounded-full border border-mist flex items-center justify-center hover:bg-ink hover:border-ink hover:text-paper transition-colors text-lg">+</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="product-card reveal reveal-delay-2 group cursor-pointer">
+        <div class="relative aspect-[4/5] overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=700&q=80" alt="Sofa" class="w-full h-full object-cover" />
+          <div class="product-overlay">
+            <button class="product-overlay-btn btn-white px-6 py-2.5 text-xs tracking-widest font-medium font-body">QUICK VIEW</button>
+          </div>
+          <span class="absolute top-4 left-4 bg-white text-ink font-body text-[10px] tracking-widest px-3 py-1 border border-mist">BESTSELLER</span>
+        </div>
+        <div class="p-5">
+          <p class="font-body text-[10px] tracking-[0.3em] uppercase text-mid mb-1">Sofa</p>
+          <h3 class="font-display text-2xl font-light mb-3">Forma 3-Seater Sofa</h3>
+          <div class="flex justify-between items-center">
+            <span class="font-body font-medium text-ink">Rp 8.750.000</span>
+            <button class="w-8 h-8 rounded-full border border-mist flex items-center justify-center hover:bg-ink hover:border-ink hover:text-paper transition-colors text-lg">+</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="product-card reveal reveal-delay-3 group cursor-pointer">
+        <div class="relative aspect-[4/5] overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1532372320572-cda25653a26d?w=700&q=80" alt="Meja" class="w-full h-full object-cover" />
+          <div class="product-overlay">
+            <button class="product-overlay-btn btn-white px-6 py-2.5 text-xs tracking-widest font-medium font-body">QUICK VIEW</button>
+          </div>
+        </div>
+        <div class="p-5">
+          <p class="font-body text-[10px] tracking-[0.3em] uppercase text-mid mb-1">Meja</p>
+          <h3 class="font-display text-2xl font-light mb-3">Oak Side Table</h3>
+          <div class="flex justify-between items-center">
+            <span class="font-body font-medium text-ink">Rp 1.850.000</span>
+            <button class="w-8 h-8 rounded-full border border-mist flex items-center justify-center hover:bg-ink hover:border-ink hover:text-paper transition-colors text-lg">+</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="product-card reveal reveal-delay-1 group cursor-pointer">
+        <div class="relative aspect-[4/5] overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=700&q=80" alt="Lemari" class="w-full h-full object-cover" />
+          <div class="product-overlay">
+            <button class="product-overlay-btn btn-white px-6 py-2.5 text-xs tracking-widest font-medium font-body">QUICK VIEW</button>
+          </div>
+        </div>
+        <div class="p-5">
+          <p class="font-body text-[10px] tracking-[0.3em] uppercase text-mid mb-1">Lemari</p>
+          <h3 class="font-display text-2xl font-light mb-3">Mono Wardrobe</h3>
+          <div class="flex justify-between items-center">
+            <span class="font-body font-medium text-ink">Rp 5.400.000</span>
+            <button class="w-8 h-8 rounded-full border border-mist flex items-center justify-center hover:bg-ink hover:border-ink hover:text-paper transition-colors text-lg">+</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="product-card reveal reveal-delay-2 group cursor-pointer">
+        <div class="relative aspect-[4/5] overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?w=700&q=80" alt="Meja Makan" class="w-full h-full object-cover" />
+          <div class="product-overlay">
+            <button class="product-overlay-btn btn-white px-6 py-2.5 text-xs tracking-widest font-medium font-body">QUICK VIEW</button>
+          </div>
+          <span class="absolute top-4 left-4 bg-ink text-paper font-body text-[10px] tracking-widest px-3 py-1">SALE</span>
+        </div>
+        <div class="p-5">
+          <p class="font-body text-[10px] tracking-[0.3em] uppercase text-mid mb-1">Meja Makan</p>
+          <h3 class="font-display text-2xl font-light mb-3">Slate Dining Table</h3>
+          <div class="flex justify-between items-center">
+            <div>
+              <span class="font-body font-medium text-ink">Rp 6.100.000</span>
+              <span class="font-body text-xs text-mid line-through ml-2">Rp 7.200.000</span>
+            </div>
+            <button class="w-8 h-8 rounded-full border border-mist flex items-center justify-center hover:bg-ink hover:border-ink hover:text-paper transition-colors text-lg">+</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 6 — full-width promo banner -->
+      <div class="reveal reveal-delay-3 bg-ink text-paper flex flex-col justify-between p-8 aspect-[4/5]">
+        <p class="font-body text-[10px] tracking-[0.35em] uppercase text-paper/40">Penawaran Spesial</p>
+        <div>
+          <h3 class="font-display text-4xl font-light italic leading-tight mb-6">Hingga<br/>30% Off<br/>Koleksi Baru</h3>
+          <a href="#" class="btn-white inline-block px-6 py-3 text-xs tracking-widest font-medium font-body">KLAIM SEKARANG</a>
+        </div>
+        <p class="font-body text-xs text-paper/30">*Berlaku s.d. 31 Mei 2025</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════ ABOUT ══════ -->
+  <section id="about" class="bg-ink text-paper py-24 px-6 md:px-10">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+
+      <!-- Image side -->
+      <div class="reveal relative">
+        <div class="aspect-[3/4] overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=900&q=80" alt="Workshop" class="w-full h-full object-cover grayscale" />
+        </div>
+        <!-- Floating stats -->
+        <div class="absolute -bottom-6 -right-0 md:-right-8 bg-paper text-ink p-6 w-44">
+          <p class="font-display text-5xl font-light">12<em>+</em></p>
+          <p class="font-body text-xs tracking-wide text-mid mt-1">Tahun Pengalaman</p>
+        </div>
+      </div>
+
+      <!-- Text side -->
+      <div class="reveal reveal-delay-2">
+        <p class="font-body text-[10px] tracking-[0.35em] uppercase text-paper/40 mb-4">Tentang Kami</p>
+        <h2 class="font-display text-5xl md:text-6xl font-light leading-tight mb-8">
+          Dibuat dengan<br/><em>Ketelitian,</em><br/>Dijiwai Estetika
+        </h2>
+        <p class="font-body text-sm font-light leading-7 text-paper/70 mb-6">
+          FORMA lahir dari keyakinan bahwa furnitur yang baik bukan sekadar objek — ia adalah bagian dari kehidupan. Setiap produk kami dirancang dengan pendekatan minimalis yang mengutamakan fungsi tanpa mengorbankan keindahan.
+        </p>
+        <p class="font-body text-sm font-light leading-7 text-paper/70 mb-10">
+          Kami bermitra dengan pengrajin lokal terpilih untuk memastikan setiap detail dikerjakan dengan presisi dan integritas bahan terbaik — kayu solid, metal brushed, dan kain premium tanpa bahan sintetis murah.
+        </p>
+
+        <!-- Stats row -->
+        <div class="grid grid-cols-3 gap-6 mb-10 border-t border-paper/10 pt-8">
+          <div>
+            <p class="font-display text-4xl font-light text-paper">480<em>+</em></p>
+            <p class="font-body text-xs text-paper/40 mt-1 tracking-wide">Produk</p>
+          </div>
+          <div>
+            <p class="font-display text-4xl font-light text-paper">18k<em>+</em></p>
+            <p class="font-body text-xs text-paper/40 mt-1 tracking-wide">Pelanggan</p>
+          </div>
+          <div>
+            <p class="font-display text-4xl font-light text-paper">34<em>+</em></p>
+            <p class="font-body text-xs text-paper/40 mt-1 tracking-wide">Kota</p>
+          </div>
+        </div>
+
+        <a href="#contact" class="btn-white inline-block px-8 py-3.5 text-xs tracking-widest font-medium font-body">HUBUNGI KAMI</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════ FEATURES ══ -->
+  <section class="py-20 px-6 md:px-10 max-w-7xl mx-auto">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+      <div class="reveal text-center md:text-left">
+        <div class="w-10 h-10 border border-ink flex items-center justify-center mb-5 mx-auto md:mx-0">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h4 class="font-display text-xl font-light mb-3">Garansi 5 Tahun</h4>
+        <p class="font-body text-sm font-light text-mid leading-6">Setiap produk kami dilindungi garansi resmi 5 tahun untuk ketenangan pikiran Anda.</p>
+      </div>
+      <div class="reveal reveal-delay-1 text-center md:text-left">
+        <div class="w-10 h-10 border border-ink flex items-center justify-center mb-5 mx-auto md:mx-0">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+        <h4 class="font-display text-xl font-light mb-3">Pengiriman Gratis</h4>
+        <p class="font-body text-sm font-light text-mid leading-6">Nikmati pengiriman gratis ke seluruh Jawa & Bali untuk pembelian di atas Rp 2 juta.</p>
+      </div>
+      <div class="reveal reveal-delay-2 text-center md:text-left">
+        <div class="w-10 h-10 border border-ink flex items-center justify-center mb-5 mx-auto md:mx-0">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+        </div>
+        <h4 class="font-display text-xl font-light mb-3">Custom Order</h4>
+        <p class="font-body text-sm font-light text-mid leading-6">Ingin ukuran atau warna tertentu? Kami terima pesanan custom sesuai kebutuhan ruang Anda.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════ TESTIMONIALS ══ -->
+  <section id="testi" class="bg-paper py-24 px-6 md:px-10">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-14 reveal">
+        <p class="font-body text-[10px] tracking-[0.35em] uppercase text-mid mb-3">Ulasan Pelanggan</p>
+        <h2 class="font-display text-5xl md:text-6xl font-light">Kata <em>Mereka</em></h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+        <div class="testi-card reveal reveal-delay-1 pl-6 py-2">
+          <div class="flex gap-1 mb-4">
+            <span class="text-ink text-sm">★★★★★</span>
+          </div>
+          <p class="font-display text-xl italic font-light leading-8 mb-6 text-ink">
+            "Sofa FORMA yang kami beli sudah 2 tahun dan masih sempurna. Kualitasnya jauh melampaui harganya."
+          </p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-mist overflow-hidden">
+              <img src="https://i.pravatar.cc/80?img=47" alt="Dita" class="w-full h-full object-cover grayscale" />
+            </div>
+            <div>
+              <p class="font-body text-sm font-medium">Dita R.</p>
+              <p class="font-body text-xs text-mid">Jakarta Selatan</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="testi-card reveal reveal-delay-2 pl-6 py-2">
+          <div class="flex gap-1 mb-4">
+            <span class="text-ink text-sm">★★★★★</span>
+          </div>
+          <p class="font-display text-xl italic font-light leading-8 mb-6 text-ink">
+            "Desain minimalisnya pas banget buat apartemen kecil saya. Ruangan jadi terasa lebih luas dan bersih."
+          </p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-mist overflow-hidden">
+              <img src="https://i.pravatar.cc/80?img=12" alt="Andi" class="w-full h-full object-cover grayscale" />
+            </div>
+            <div>
+              <p class="font-body text-sm font-medium">Andi P.</p>
+              <p class="font-body text-xs text-mid">Surabaya</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="testi-card reveal reveal-delay-3 pl-6 py-2">
+          <div class="flex gap-1 mb-4">
+            <span class="text-ink text-sm">★★★★☆</span>
+          </div>
+          <p class="font-display text-xl italic font-light leading-8 mb-6 text-ink">
+            "Perakitannya mudah, instruksinya jelas. Meja makan Oak-nya sangat kokoh dan estetik."
+          </p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-mist overflow-hidden">
+              <img src="https://i.pravatar.cc/80?img=29" alt="Sari" class="w-full h-full object-cover grayscale" />
+            </div>
+            <div>
+              <p class="font-body text-sm font-medium">Sari W.</p>
+              <p class="font-body text-xs text-mid">Yogyakarta</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════ CTA BANNER ══ -->
+  <section class="bg-ink text-paper py-20 px-6 text-center reveal">
+    <p class="font-body text-[10px] tracking-[0.4em] uppercase text-paper/40 mb-4">Koleksi Baru Tersedia</p>
+    <h2 class="font-display text-5xl md:text-6xl font-light leading-tight mb-8">
+      Temukan Furnitur<br/><em>Impian Anda</em>
+    </h2>
+    <a href="#products" class="btn-white inline-block px-10 py-4 text-xs tracking-widest font-medium font-body">JELAJAHI KOLEKSI</a>
+  </section>
+
+  <!-- ══════════════════════════════════════════ CONTACT / FOOTER ══ -->
+  <footer id="contact" class="bg-ink text-paper border-t border-paper/10 pt-20 pb-10 px-6 md:px-10">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+
+      <!-- Brand -->
+      <div class="md:col-span-2">
+        <p class="font-display text-4xl font-light tracking-[0.1em] mb-4">FORMA</p>
+        <p class="font-body text-sm font-light leading-7 text-paper/50 max-w-xs mb-6">
+          Furnitur modern minimalis untuk ruang yang hidup. Dibuat dari bahan pilihan, dirancang untuk bertahan.
+        </p>
+        <!-- Socials -->
+        <div class="flex gap-4">
+          <a href="#" class="w-9 h-9 border border-paper/20 flex items-center justify-center hover:border-paper/60 transition-colors text-paper/60 hover:text-paper">
+            <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </a>
+          <a href="#" class="w-9 h-9 border border-paper/20 flex items-center justify-center hover:border-paper/60 transition-colors text-paper/60 hover:text-paper">
+            <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg>
+          </a>
+          <a href="#" class="w-9 h-9 border border-paper/20 flex items-center justify-center hover:border-paper/60 transition-colors text-paper/60 hover:text-paper">
+            <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Links -->
+      <div>
+        <p class="font-body text-[10px] tracking-[0.3em] uppercase text-paper/40 mb-6">Navigasi</p>
+        <ul class="space-y-3 font-body text-sm font-light text-paper/60">
+          <li><a href="#" class="hover:text-paper transition-colors">Beranda</a></li>
+          <li><a href="#products" class="hover:text-paper transition-colors">Produk</a></li>
+          <li><a href="#about" class="hover:text-paper transition-colors">Tentang Kami</a></li>
+          <li><a href="#testi" class="hover:text-paper transition-colors">Ulasan</a></li>
+          <li><a href="#" class="hover:text-paper transition-colors">Blog</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div>
+        <p class="font-body text-[10px] tracking-[0.3em] uppercase text-paper/40 mb-6">Kontak</p>
+        <ul class="space-y-3 font-body text-sm font-light text-paper/60">
+          <li class="flex items-start gap-2">
+            <span class="mt-0.5 shrink-0">📍</span>
+            <span>Jl. Raya Furniture No. 12,<br/>Yogyakarta 55281</span>
+          </li>
+          <li class="flex items-center gap-2">
+            <span>📞</span>
+            <a href="tel:+62274123456" class="hover:text-paper transition-colors">+62 274 123 456</a>
+          </li>
+          <li class="flex items-center gap-2">
+            <span>✉️</span>
+            <a href="mailto:hello@forma.id" class="hover:text-paper transition-colors">hello@forma.id</a>
+          </li>
+        </ul>
+        <!-- Newsletter -->
+        <div class="mt-8">
+          <p class="font-body text-xs text-paper/40 mb-3 tracking-wide">Newsletter</p>
+          <div class="flex">
+            <input type="email" placeholder="Email kamu" class="flex-1 bg-paper/5 border border-paper/20 px-4 py-2.5 text-xs font-body text-paper placeholder-paper/30 focus:outline-none focus:border-paper/50" />
+            <button class="btn-white px-4 py-2.5 text-xs tracking-wider font-body whitespace-nowrap">→</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="max-w-7xl mx-auto border-t border-paper/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 font-body text-xs text-paper/30">
+      <p>© 2025 FORMA Furniture Studio. All rights reserved.</p>
+      <div class="flex gap-6">
+        <a href="#" class="hover:text-paper/60 transition-colors">Kebijakan Privasi</a>
+        <a href="#" class="hover:text-paper/60 transition-colors">Syarat & Ketentuan</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ══════════════════════════════════════════ JS ══════════ -->
+  <script>
+    // Navbar scroll effect
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        navbar.style.borderBottomColor = '#d4d0c8';
+      } else {
+        navbar.style.borderBottomColor = '#e8e6e0';
+      }
+    });
+
+    // Mobile menu toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const bar1 = document.getElementById('bar1');
+    const bar2 = document.getElementById('bar2');
+    const bar3 = document.getElementById('bar3');
+    let menuOpen = false;
+
+    menuBtn.addEventListener('click', () => {
+      menuOpen = !menuOpen;
+      mobileMenu.classList.toggle('hidden', !menuOpen);
+      bar1.style.transform = menuOpen ? 'translateY(6px) rotate(45deg)' : '';
+      bar2.style.opacity = menuOpen ? '0' : '1';
+      bar3.style.transform = menuOpen ? 'translateY(-6px) rotate(-45deg)' : '';
+      bar3.style.width = menuOpen ? '24px' : '';
+    });
+
+    function closeMobile() {
+      menuOpen = false;
+      mobileMenu.classList.add('hidden');
+      bar1.style.transform = '';
+      bar2.style.opacity = '1';
+      bar3.style.transform = '';
+      bar3.style.width = '';
+    }
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    reveals.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
